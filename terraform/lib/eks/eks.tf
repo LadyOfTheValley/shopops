@@ -1,6 +1,12 @@
 module "eks_cluster" {
-  source  = "terraform-aws-modules/eks/aws"
-  version = "~> 19.9"
+  kms_key_administrators = [
+  "arn:aws:iam::767397890132:role/LabRole"
+  ]
+  create_kms_key          = false
+  cluster_encryption_config = {}
+  create_iam_role = false
+  iam_role_arn    = "arn:aws:iam::767397890132:role/LabRole"
+  source = "./eks-cluster-module"
 
   providers = {
     kubernetes = kubernetes.cluster
@@ -30,37 +36,31 @@ module "eks_cluster" {
 
   eks_managed_node_groups = {
     node_group_1 = {
+      create_iam_role = false
+      iam_role_arn    = "arn:aws:iam::767397890132:role/LabRole"
       name                 = "managed-nodegroup-1"
-      instance_types       = ["m5.large"]
+      instance_types       = ["t3.medium"]
       subnet_ids           = [var.subnet_ids[0]]
       force_update_version = true
 
       min_size     = 1
-      max_size     = 3
+      max_size     = 1
       desired_size = 1
     }
 
     node_group_2 = {
+      create_iam_role = false
+      iam_role_arn    = "arn:aws:iam::767397890132:role/LabRole"
       name                 = "managed-nodegroup-2"
-      instance_types       = ["m5.large"]
+      instance_types       = ["t3.medium"]
       subnet_ids           = [var.subnet_ids[1]]
       force_update_version = true
 
       min_size     = 1
-      max_size     = 3
+      max_size     = 1
       desired_size = 1
     }
 
-    node_group_3 = {
-      name                 = "managed-nodegroup-3"
-      instance_types       = ["m5.large"]
-      subnet_ids           = [var.subnet_ids[2]]
-      force_update_version = true
-
-      min_size     = 1
-      max_size     = 3
-      desired_size = 1
-    }
   }
 
   node_security_group_additional_rules = {
