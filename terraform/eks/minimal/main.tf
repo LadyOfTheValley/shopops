@@ -37,6 +37,7 @@ module "retail_app_eks" {
   vpc_id                = module.vpc.inner.vpc_id
   vpc_cidr              = module.vpc.inner.vpc_cidr_block
   subnet_ids            = module.vpc.inner.private_subnets
+  public_subnet_ids     = module.vpc.inner.public_subnets
   opentelemetry_enabled = var.opentelemetry_enabled
   tags                  = module.tags.result
 

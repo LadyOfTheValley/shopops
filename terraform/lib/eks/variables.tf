@@ -30,6 +30,11 @@ variable "subnet_ids" {
   type        = list(string)
 }
 
+variable "public_subnet_ids" {
+  description = "List of public subnet IDs used by EKS worker nodes."
+  type        = list(string)
+}
+
 variable "istio_enabled" {
   description = "Boolean value that enables istio."
   type        = bool

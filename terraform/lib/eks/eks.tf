@@ -2,6 +2,7 @@ module "eks_cluster" {
   kms_key_administrators = [
   "arn:aws:iam::767397890132:role/LabRole"
   ]
+  enable_irsa = false
   create_kms_key          = false
   cluster_encryption_config = {}
   create_iam_role = false
@@ -40,7 +41,7 @@ module "eks_cluster" {
       iam_role_arn    = "arn:aws:iam::767397890132:role/LabRole"
       name                 = "managed-nodegroup-1"
       instance_types       = ["t3.medium"]
-      subnet_ids           = [var.subnet_ids[0]]
+      subnet_ids           = [var.public_subnet_ids[0]]
       force_update_version = true
 
       min_size     = 1
@@ -53,7 +54,7 @@ module "eks_cluster" {
       iam_role_arn    = "arn:aws:iam::767397890132:role/LabRole"
       name                 = "managed-nodegroup-2"
       instance_types       = ["t3.medium"]
-      subnet_ids           = [var.subnet_ids[1]]
+      subnet_ids           = [var.public_subnet_ids[1]]
       force_update_version = true
 
       min_size     = 1
@@ -145,8 +146,8 @@ module "eks_blueprints_addons" {
   cluster_version   = module.eks_cluster.cluster_version
   oidc_provider_arn = module.eks_cluster.oidc_provider_arn
 
-  enable_aws_load_balancer_controller = true
-  enable_cert_manager                 = true
+  enable_aws_load_balancer_controller = false
+  enable_cert_manager                 = false
 }
 
 resource "time_sleep" "addons" {
