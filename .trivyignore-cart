@@ -4,3 +4,9 @@
 # or catch-all view-rendering mapping. Reassess before expiry.
 # Spring MVC 6.2.19 remains an affected library version.
 CVE-2026-47884 exp:2027-01-03
+
+# Temporary cart exception: CVE-2026-47890 affects SSE responses that render
+# view fragments when attacker-controlled data is streamed to other users.
+# Cart has no identified SSE endpoints, streaming responses, or view fragments.
+# Reassess before expiry; Spring MVC 6.2.19 remains an affected library version.
+CVE-2026-47890 exp:2027-01-03
