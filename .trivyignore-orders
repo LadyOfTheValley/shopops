@@ -3,3 +3,10 @@
 # ViewResolver, ModelAndView, catch-all route, or server-side templates.
 # Reassess before expiry.
 CVE-2026-47884 exp:2027-01-03
+
+# CVE-2026-47890: Temporary exception for orders.
+# Source review found no SSE or streaming response usage.
+# Resources contain only application configuration, SQL migration,
+# and Spring metadata; no server-side views or templates.
+# Reassess before expiry.
+CVE-2026-47890 exp:2027-01-03
