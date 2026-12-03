@@ -1,0 +1,5 @@
+# Temporary exception: current UI implementation does not use the vulnerable
+# view-fragment streaming or functional-endpoint configurations.
+# Reassess before expiry; do not treat this as a library patch.
+CVE-2026-47890 exp:2027-01-03
+CVE-2026-47892 exp:2027-01-03
