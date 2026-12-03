@@ -1,0 +1,12 @@
+{
+  "ImageId": "ami-099a88fd7c697e35b",
+  "InstanceType": "t3.medium",
+  "MinCount": 1,
+  "MaxCount": 1,
+  "SubnetId": "subnet-040d754b521a50696",
+  "SecurityGroupIds": ["sg-07954c281ec1e7c09"],
+  "IamInstanceProfile": {
+    "Name": "LabInstanceProfile"
+  },
+  "DryRun": true
+}

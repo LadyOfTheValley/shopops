@@ -1,4 +1,6 @@
+﻿
 ---
+
 # Source: retail-store-sample-catalog-chart/templates/serviceaccount.yaml
 apiVersion: v1
 kind: ServiceAccount
@@ -11,7 +13,9 @@ metadata:
     app.kubernetes.io/component: service
     app.kubernetes.io/owner: retail-store-sample
     app.kubernetes.io/managed-by: Helm
+
 ---
+
 # Source: retail-store-sample-catalog-chart/templates/secret.yaml
 apiVersion: v1
 kind: Secret
@@ -20,7 +24,9 @@ metadata:
 data:
   RETAIL_CATALOG_PERSISTENCE_USER: "Y2F0YWxvZw=="
   RETAIL_CATALOG_PERSISTENCE_PASSWORD: "Qlo4Y1ozVVRZbnNZYmRxWQ=="
+
 ---
+
 # Source: retail-store-sample-catalog-chart/templates/configmap.yml
 apiVersion: v1
 kind: ConfigMap
@@ -31,7 +37,9 @@ data:
   RETAIL_CATALOG_PERSISTENCE_ENDPOINT: catalog-mysql:3306
   RETAIL_CATALOG_PERSISTENCE_DB_NAME: catalog
   RETAIL_CATALOG_SEARCH_ENABLED: "false"
+
 ---
+
 # Source: retail-store-sample-catalog-chart/templates/mysql-service.yaml
 apiVersion: v1
 kind: Service
@@ -56,7 +64,9 @@ spec:
     app.kubernetes.io/instance: catalog
     app.kubernetes.io/component: mysql
     app.kubernetes.io/owner: retail-store-sample
+
 ---
+
 # Source: retail-store-sample-catalog-chart/templates/service.yaml
 apiVersion: v1
 kind: Service
@@ -81,7 +91,9 @@ spec:
     app.kubernetes.io/instance: catalog
     app.kubernetes.io/component: service
     app.kubernetes.io/owner: retail-store-sample
+
 ---
+
 # Source: retail-store-sample-catalog-chart/templates/deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -158,7 +170,9 @@ spec:
         - name: tmp-volume
           emptyDir:
             medium: Memory
+
 ---
+
 # Source: retail-store-sample-catalog-chart/templates/mysql-statefulset.yaml
 apiVersion: apps/v1
 kind: StatefulSet
@@ -218,7 +232,9 @@ spec:
       - name: data
         emptyDir: {}
 
+
 ---
+
 # Source: retail-store-sample-cart-chart/templates/serviceaccount.yaml
 apiVersion: v1
 kind: ServiceAccount
@@ -231,7 +247,9 @@ metadata:
     app.kubernetes.io/component: service
     app.kubernetes.io/owner: retail-store-sample
     app.kubernetes.io/managed-by: Helm
+
 ---
+
 # Source: retail-store-sample-cart-chart/templates/configmap.yaml
 apiVersion: v1
 kind: ConfigMap
@@ -239,37 +257,12 @@ metadata:
   name: carts
 data:
   RETAIL_CART_PERSISTENCE_PROVIDER: dynamodb
-  RETAIL_CART_PERSISTENCE_DYNAMODB_TABLE_NAME: Items
-  RETAIL_CART_PERSISTENCE_DYNAMODB_CREATE_TABLE: "true"
-  AWS_ACCESS_KEY_ID: key
-  AWS_SECRET_ACCESS_KEY: secret
-  RETAIL_CART_PERSISTENCE_DYNAMODB_ENDPOINT: http://carts-dynamodb:8000
+  RETAIL_CART_PERSISTENCE_DYNAMODB_TABLE_NAME: retail-store-carts
+  RETAIL_CART_PERSISTENCE_DYNAMODB_CREATE_TABLE: "false"
+  AWS_REGION: us-east-1
+
 ---
-# Source: retail-store-sample-cart-chart/templates/dynamodb-service.yaml
-apiVersion: v1
-kind: Service
-metadata:
-  name: carts-dynamodb
-  labels:
-    helm.sh/chart: carts-1.6.3
-    app.kubernetes.io/name: carts
-    app.kubernetes.io/instance: carts
-    app.kubernetes.io/component: dynamodb
-    app.kubernetes.io/owner: retail-store-sample
-    app.kubernetes.io/managed-by: Helm
-spec:
-  type: ClusterIP
-  ports:
-    - port: 8000
-      targetPort: dynamodb
-      protocol: TCP
-      name: dynamodb
-  selector:
-    app.kubernetes.io/name: carts
-    app.kubernetes.io/instance: carts
-    app.kubernetes.io/component: dynamodb
-    app.kubernetes.io/owner: retail-store-sample
----
+
 # Source: retail-store-sample-cart-chart/templates/service.yaml
 apiVersion: v1
 kind: Service
@@ -294,7 +287,9 @@ spec:
     app.kubernetes.io/instance: carts
     app.kubernetes.io/component: service
     app.kubernetes.io/owner: retail-store-sample
+
 ---
+
 # Source: retail-store-sample-cart-chart/templates/deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -373,45 +368,9 @@ spec:
         - name: tmp-volume
           emptyDir:
             medium: Memory
----
-# Source: retail-store-sample-cart-chart/templates/dynamodb-deployment.yaml
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: carts-dynamodb
-  labels:
-    helm.sh/chart: carts-1.6.3
-    app.kubernetes.io/name: carts
-    app.kubernetes.io/instance: carts
-    app.kubernetes.io/component: dynamodb
-    app.kubernetes.io/owner: retail-store-sample
-    app.kubernetes.io/managed-by: Helm
-spec:
-  replicas: 1
-  selector:
-    matchLabels:
-      app.kubernetes.io/name: carts
-      app.kubernetes.io/instance: carts
-      app.kubernetes.io/component: dynamodb
-      app.kubernetes.io/owner: retail-store-sample
-  template:
-    metadata:
-      labels:
-        app.kubernetes.io/name: carts
-        app.kubernetes.io/instance: carts
-        app.kubernetes.io/component: dynamodb
-        app.kubernetes.io/owner: retail-store-sample
-    spec:
-      containers:
-        - name: dynamodb
-          image: "public.ecr.aws/aws-dynamodb-local/aws-dynamodb-local:1.25.1"
-          imagePullPolicy: IfNotPresent
-          ports:
-            - name: dynamodb
-              containerPort: 8000
-              protocol: TCP
 
 ---
+
 # Source: retail-store-sample-orders-chart/templates/serviceaccount.yaml
 apiVersion: v1
 kind: ServiceAccount
@@ -424,14 +383,18 @@ metadata:
     app.kubernetes.io/component: service
     app.kubernetes.io/owner: retail-store-sample
     app.kubernetes.io/managed-by: Helm
+
 ---
+
 # Source: retail-store-sample-orders-chart/templates/rabbitmq-secret.yaml
 apiVersion: v1
 kind: Secret
 metadata:
   name: orders-rabbitmq
 data:
+
 ---
+
 # Source: retail-store-sample-orders-chart/templates/secret-db.yaml
 apiVersion: v1
 kind: Secret
@@ -440,7 +403,9 @@ metadata:
 data:
   RETAIL_ORDERS_PERSISTENCE_USERNAME: "b3JkZXJz"
   RETAIL_ORDERS_PERSISTENCE_PASSWORD: "cXo1T3BjcmxCN3luUlVkaA=="
+
 ---
+
 # Source: retail-store-sample-orders-chart/templates/configmap.yml
 apiVersion: v1
 kind: ConfigMap
@@ -452,7 +417,9 @@ data:
   RETAIL_ORDERS_PERSISTENCE_PROVIDER: postgres
   RETAIL_ORDERS_PERSISTENCE_ENDPOINT: orders-postgresql:5432
   RETAIL_ORDERS_PERSISTENCE_NAME: orders
+
 ---
+
 # Source: retail-store-sample-orders-chart/templates/postgresql-service.yaml
 apiVersion: v1
 kind: Service
@@ -477,7 +444,9 @@ spec:
     app.kubernetes.io/instance: orders
     app.kubernetes.io/component: postgresql
     app.kubernetes.io/owner: retail-store-sample
+
 ---
+
 # Source: retail-store-sample-orders-chart/templates/rabbitmq-service.yaml
 apiVersion: v1
 kind: Service
@@ -506,7 +475,9 @@ spec:
     app.kubernetes.io/instance: orders
     app.kubernetes.io/component: rabbitmq
     app.kubernetes.io/owner: retail-store-sample
+
 ---
+
 # Source: retail-store-sample-orders-chart/templates/service.yaml
 apiVersion: v1
 kind: Service
@@ -531,7 +502,9 @@ spec:
     app.kubernetes.io/instance: orders
     app.kubernetes.io/component: service
     app.kubernetes.io/owner: retail-store-sample
+
 ---
+
 # Source: retail-store-sample-orders-chart/templates/deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -614,7 +587,9 @@ spec:
         - name: tmp-volume
           emptyDir:
             medium: Memory
+
 ---
+
 # Source: retail-store-sample-orders-chart/templates/postgresql-statefulset.yaml
 apiVersion: apps/v1
 kind: StatefulSet
@@ -673,7 +648,9 @@ spec:
       volumes:
       - name: data
         emptyDir: {}
+
 ---
+
 # Source: retail-store-sample-orders-chart/templates/rabbitmq-statefulset.yaml
 apiVersion: apps/v1
 kind: StatefulSet
@@ -721,7 +698,9 @@ spec:
       - name: data
         emptyDir: {}
 
+
 ---
+
 # Source: retail-store-sample-checkout-chart/templates/serviceaccount.yaml
 apiVersion: v1
 kind: ServiceAccount
@@ -734,7 +713,9 @@ metadata:
     app.kubernetes.io/component: service
     app.kubernetes.io/owner: retail-store-sample
     app.kubernetes.io/managed-by: Helm
+
 ---
+
 # Source: retail-store-sample-checkout-chart/templates/configmap.yaml
 apiVersion: v1
 kind: ConfigMap
@@ -744,7 +725,9 @@ data:
   RETAIL_CHECKOUT_PERSISTENCE_PROVIDER: redis
   RETAIL_CHECKOUT_PERSISTENCE_REDIS_URL: redis://checkout-redis:6379
   RETAIL_CHECKOUT_ENDPOINTS_ORDERS: http://orders:80
+
 ---
+
 # Source: retail-store-sample-checkout-chart/templates/redis-service.yaml
 apiVersion: v1
 kind: Service
@@ -769,7 +752,9 @@ spec:
     app.kubernetes.io/instance: checkout
     app.kubernetes.io/component: redis
     app.kubernetes.io/owner: retail-store-sample
+
 ---
+
 # Source: retail-store-sample-checkout-chart/templates/service.yaml
 apiVersion: v1
 kind: Service
@@ -794,7 +779,9 @@ spec:
     app.kubernetes.io/instance: checkout
     app.kubernetes.io/component: service
     app.kubernetes.io/owner: retail-store-sample
+
 ---
+
 # Source: retail-store-sample-checkout-chart/templates/deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -869,7 +856,9 @@ spec:
         - name: tmp-volume
           emptyDir:
             medium: Memory
+
 ---
+
 # Source: retail-store-sample-checkout-chart/templates/redis-deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -907,7 +896,9 @@ spec:
               containerPort: 6379
               protocol: TCP
 
+
 ---
+
 # Source: retail-store-sample-ui-chart/templates/serviceaccount.yaml
 apiVersion: v1
 kind: ServiceAccount
@@ -920,7 +911,9 @@ metadata:
     app.kubernetes.io/component: service
     app.kubernetes.io/owner: retail-store-sample
     app.kubernetes.io/managed-by: Helm
+
 ---
+
 # Source: retail-store-sample-ui-chart/templates/configmap.yml
 apiVersion: v1
 kind: ConfigMap
@@ -933,7 +926,9 @@ data:
   RETAIL_UI_ENDPOINTS_CHECKOUT: http://checkout
   RETAIL_UI_ENDPOINTS_ORDERS: http://orders
   RETAIL_UI_SEARCH_ENABLED: "false"
+
 ---
+
 # Source: retail-store-sample-ui-chart/templates/service.yaml
 apiVersion: v1
 kind: Service
@@ -958,7 +953,9 @@ spec:
     app.kubernetes.io/instance: ui
     app.kubernetes.io/component: service
     app.kubernetes.io/owner: retail-store-sample
+
 ---
+
 # Source: retail-store-sample-ui-chart/templates/deployment.yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -1051,4 +1048,6 @@ spec:
         - name: tmp-volume
           emptyDir:
             medium: Memory
+
+
 

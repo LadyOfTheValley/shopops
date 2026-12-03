@@ -51,9 +51,17 @@ pipeline {
                         'ui', 'catalog', 'cart', 'checkout', 'orders'
                     ]
 
+                    sh """
+                        export TMPDIR=/var/tmp
+                        mkdir -p /var/lib/jenkins/.cache/trivy
+                    """
+
                     for (service in services) {
                         sh """
+                            export TMPDIR=/var/tmp
+
                             trivy image \
+                                --cache-dir /var/lib/jenkins/.cache/trivy \
                                 --exit-code 1 \
                                 --severity HIGH,CRITICAL \
                                 shopops-${service}:${IMAGE_TAG}
