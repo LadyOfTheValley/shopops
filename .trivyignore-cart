@@ -1,0 +1,6 @@
+# Temporary cart exception: CVE-2026-47884 requires XsltView together
+# with a catch-all MVC mapping that renders a view without an explicit name.
+# Cart currently uses REST controllers and has no identified XSLT views
+# or catch-all view-rendering mapping. Reassess before expiry.
+# Spring MVC 6.2.19 remains an affected library version.
+CVE-2026-47884 exp:2027-01-03

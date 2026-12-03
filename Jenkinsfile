@@ -56,17 +56,21 @@ pipeline {
                         mkdir -p /var/lib/jenkins/.cache/trivy
                     """
 
-                    for (service in services) {
-                        sh """
-                            export TMPDIR=/var/tmp
+		for (service in services) {
+    		def ignoreFileArg = service == 'cart' ?
+        		'--ignorefile .trivyignore-cart' : ''
 
-                            trivy image \
-                                --cache-dir /var/lib/jenkins/.cache/trivy \
-                                --exit-code 1 \
-                                --severity HIGH,CRITICAL \
-                                shopops-${service}:${IMAGE_TAG}
-                        """
-                    }
+    		sh """
+        		export TMPDIR=/var/tmp
+
+        		trivy image \
+            		--cache-dir /var/lib/jenkins/.cache/trivy \
+            		--exit-code 1 \
+            		--severity HIGH,CRITICAL \
+            		${ignoreFileArg} \
+            		shopops-${service}:${IMAGE_TAG}
+    		"""
+		}
                 }
             }
         }
