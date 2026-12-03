@@ -57,9 +57,12 @@ pipeline {
                     """
 
 		for (service in services) {
-    		def ignoreFileArg = service == 'cart' ?
-        		'--ignorefile .trivyignore-cart' : ''
-
+            def ignoreFileArg = ''
+            if (service == 'cart') {
+                ignoreFileArg = '--ignorefile .trivyignore-cart'
+            } else if (service == 'orders') {
+                ignoreFileArg = '--ignorefile .trivyignore-orders'
+            }
     		sh """
         		export TMPDIR=/var/tmp
 

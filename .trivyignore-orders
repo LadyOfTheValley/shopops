@@ -1,0 +1,5 @@
+# CVE-2026-47884: Temporary exception for orders.
+# Orders exposes specific REST API mappings only; no XsltView,
+# ViewResolver, ModelAndView, catch-all route, or server-side templates.
+# Reassess before expiry.
+CVE-2026-47884 exp:2027-01-03
