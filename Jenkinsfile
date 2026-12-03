@@ -115,36 +115,51 @@ pipeline {
             }
         }
 
+
         stage('Configure EKS Access') {
             steps {
-                sh '''
-                    aws eks update-kubeconfig \
-                        --region $AWS_REGION \
-                        --name $EKS_CLUSTER
+                withCredentials([
+                    string(credentialsId: 'aws-access-key-id', variable: 'AWS_ACCESS_KEY_ID'),
+                    string(credentialsId: 'aws-secret-access-key', variable: 'AWS_SECRET_ACCESS_KEY'),
+                    string(credentialsId: 'aws-session-token', variable: 'AWS_SESSION_TOKEN')
+                ]) {
+                    sh '''
+                        aws sts get-caller-identity
 
-                    kubectl get nodes
-                '''
+                        aws eks update-kubeconfig \
+                            --region $AWS_REGION \
+                            --name $EKS_CLUSTER
+
+                        kubectl get nodes
+                    '''
+                }
             }
         }
 
         stage('Deploy to EKS') {
             steps {
-                script {
-                    def deployments = [
-                        [deployment: 'ui',       container: 'ui',       repository: 'retail-ui'],
-                        [deployment: 'catalog',  container: 'catalog',  repository: 'retail-catalog'],
-                        [deployment: 'carts',    container: 'carts',    repository: 'retail-cart'],
-                        [deployment: 'checkout', container: 'checkout', repository: 'retail-checkout'],
-                        [deployment: 'orders',   container: 'orders',   repository: 'retail-orders']
-                    ]
+                withCredentials([
+                    string(credentialsId: 'aws-access-key-id', variable: 'AWS_ACCESS_KEY_ID'),
+                    string(credentialsId: 'aws-secret-access-key', variable: 'AWS_SECRET_ACCESS_KEY'),
+                    string(credentialsId: 'aws-session-token', variable: 'AWS_SESSION_TOKEN')
+                ]) {
+                    script {
+                        def deployments = [
+                            [deployment: 'ui',       container: 'ui',       repository: 'retail-ui'],
+                            [deployment: 'catalog',  container: 'catalog',  repository: 'retail-catalog'],
+                            [deployment: 'carts',    container: 'carts',    repository: 'retail-cart'],
+                            [deployment: 'checkout', container: 'checkout', repository: 'retail-checkout'],
+                            [deployment: 'orders',   container: 'orders',   repository: 'retail-orders']
+                        ]
 
-                    deployments.each { service ->
-                        sh """
-                            kubectl set image \
-                                deployment/${service.deployment} \
-                                ${service.container}=${ECR_REGISTRY}/${service.repository}:${IMAGE_TAG} \
-                                --namespace=retail
-                        """
+                        deployments.each { service ->
+                            sh """
+                                kubectl set image \
+                                    deployment/${service.deployment} \
+                                    ${service.container}=${ECR_REGISTRY}/${service.repository}:${IMAGE_TAG} \
+                                    --namespace=retail
+                            """
+                        }
                     }
                 }
             }
@@ -152,22 +167,29 @@ pipeline {
 
         stage('Verify Rollout') {
             steps {
-                script {
-                    def deployments = [
-                        'ui', 'catalog', 'carts', 'checkout', 'orders'
-                    ]
+                withCredentials([
+                    string(credentialsId: 'aws-access-key-id', variable: 'AWS_ACCESS_KEY_ID'),
+                    string(credentialsId: 'aws-secret-access-key', variable: 'AWS_SECRET_ACCESS_KEY'),
+                    string(credentialsId: 'aws-session-token', variable: 'AWS_SESSION_TOKEN')
+                ]) {
+                    script {
+                        def deployments = [
+                            'ui', 'catalog', 'carts', 'checkout', 'orders'
+                        ]
 
-                    deployments.each { deployment ->
-                        sh """
-                            kubectl rollout status \
-                                deployment/${deployment} \
-                                --namespace=retail \
-                                --timeout=300s
-                        """
+                        deployments.each { deployment ->
+                            sh """
+                                kubectl rollout status \
+                                    deployment/${deployment} \
+                                    --namespace=retail \
+                                    --timeout=300s
+                            """
+                        }
                     }
                 }
             }
         }
+
     }
 
     post {
