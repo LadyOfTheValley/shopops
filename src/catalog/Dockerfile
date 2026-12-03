@@ -26,7 +26,9 @@ WORKDIR /appsrc
 ENV GOPROXY=https://proxy.golang.org,direct
 
 COPY go.mod go.sum ./
-RUN go mod download
+RUN go get github.com/klauspost/compress@v1.18.7 golang.org/x/net@v0.62.0 \
+    && go mod tidy \
+    && go mod download
 
 COPY . .
 
