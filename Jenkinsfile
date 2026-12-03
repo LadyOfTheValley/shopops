@@ -44,7 +44,7 @@ pipeline {
             }
         }
 
-        stage('Trivy Security Scan') {
+        stage('Trivy Security Scan fixed') {
             steps {
                 script {
                     def services = [
