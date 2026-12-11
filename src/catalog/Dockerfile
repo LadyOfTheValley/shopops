@@ -29,7 +29,7 @@ COPY go.mod go.sum ./
 
 COPY . .
 
-RUN go get github.com/klauspost/compress@v1.18.7 golang.org/x/net@v0.62.0 \
+RUN go get github.com/klauspost/compress@v1.20.2 golang.org/x/net@v0.62.0 \
     && go mod tidy \
     && go mod download
 
